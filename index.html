@@ -1289,21 +1289,31 @@
                 font-size: clamp(96px, 34vw, 160px);
                 color: rgba(17, 17, 17, 0.035);
             }
+            #inicio > .relative {
+                height: auto;
+                min-height: 0;
+                padding: 88px 16px 28px;
+            }
+            #inicio .bg-gradient-to-t,
+            #inicio .hero-scroll-bg {
+                position: absolute;
+            }
             .ig-profile-card {
                 --ig-parallax-y: 0px !important;
                 display: block;
-                position: absolute;
-                top: 62px;
+                position: relative;
+                top: auto;
                 right: auto;
                 bottom: auto;
-                left: 50%;
-                width: min(100% - 36px, 420px);
+                left: auto;
+                width: min(100%, 420px);
+                margin: 12px auto 0;
                 padding: 13px;
                 border-radius: 26px;
             }
             .ig-profile-card.motion-right,
             .ig-profile-card.motion-right.visible {
-                transform: translate3d(-50%, 0, 0);
+                transform: translate3d(0, 0, 0);
             }
             .hero-topbar {
                 justify-content: center;
@@ -1342,20 +1352,32 @@
                 display: none;
             }
             .hero-copy {
-                top: 360px;
+                position: relative;
+                top: auto;
                 bottom: auto;
-                left: 50%;
-                width: min(100% - 32px, 420px);
-                padding: 0;
+                left: auto;
+                width: min(100%, 420px);
+                margin: 22px auto 0;
+                padding: 0 2px;
                 text-align: center;
-                transform: translateX(-50%);
+                transform: none;
             }
             .hero-copy p,
             .hero-copy h1 {
                 margin-inline: auto;
             }
-            .hero-actions {
+            .hero-actions,
+            .story-actions {
                 justify-content: center;
+            }
+            .story-actions {
+                gap: 10px;
+                margin-top: 18px;
+            }
+            .story-button {
+                min-height: 42px;
+                padding-inline: 15px;
+                font-size: 9px;
             }
             .story-sticky {
                 grid-template-columns: 1fr;
@@ -1462,7 +1484,8 @@
                 padding-inline: 10px;
             }
             nav.fixed.bottom-0 span:last-child {
-                font-size: 9px;
+                font-size: 8px;
+                letter-spacing: 0.02em;
             }
         }
         @media (prefers-reduced-motion: reduce) {
@@ -1705,7 +1728,7 @@
 <!-- BottomNavBar -->
 <nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe bg-surface dark:bg-surface-dim shadow-[0_-40px_40px_rgba(126,85,66,0.04)] rounded-t-full">
 <a href="#experiencia" class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-6 py-1 active:scale-95 transition-transform duration-200 cursor-pointer">
-<span class="font-label-caps text-[10px] uppercase">Ver colaboraciones</span>
+<span class="font-label-caps text-[10px] uppercase">Colaboraciones</span>
 </a>
 <a href="#metricas" class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors duration-300 active:scale-95 transition-transform duration-200 cursor-pointer">
 <span class="font-label-caps text-[10px] uppercase">Métricas</span>
