@@ -982,9 +982,11 @@
             overflow-x: auto;
             padding: 10px 4px 18px;
             scrollbar-width: thin;
+            scroll-snap-type: x proximity;
         }
         .collab-card {
             min-width: min(74vw, 280px);
+            scroll-snap-align: start;
             overflow: hidden;
             border: 1px solid rgba(163, 151, 144, 0.22);
             border-radius: 30px;
@@ -1041,6 +1043,9 @@
             font-weight: 900;
             letter-spacing: 0.1em;
             text-transform: uppercase;
+        }
+        .collab-hint {
+            display: none;
         }
         #experiencia > .grid {
             border: 1px solid rgba(163, 151, 144, 0.22);
@@ -1582,6 +1587,33 @@
             .contact-actions {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
             }
+            .collab-carousel {
+                gap: 12px;
+                margin-inline: -24px;
+                padding: 8px 24px 16px;
+                scroll-padding-left: 24px;
+            }
+            .collab-card {
+                min-width: 78vw;
+            }
+            .collab-hint {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
+                margin-top: -4px;
+                color: rgba(85, 74, 74, 0.72);
+                font-size: 9px;
+                font-weight: 900;
+                letter-spacing: 0.14em;
+                text-transform: uppercase;
+            }
+            .collab-hint::after {
+                content: "";
+                width: 34px;
+                height: 1px;
+                background: currentColor;
+            }
             .contact-btn {
                 min-height: 96px;
             }
@@ -1751,6 +1783,7 @@
                 </div>
             </article>
         </div>
+        <p class="collab-hint">Desliza para ver más</p>
     </div>
 </section>
 
