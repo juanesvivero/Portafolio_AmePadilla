@@ -819,6 +819,31 @@
             grid-template-columns: 1.1fr 0.9fr;
             gap: clamp(16px, 2vw, 24px);
         }
+        .metrics-main-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: clamp(16px, 2vw, 24px);
+        }
+        .audience-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+            gap: clamp(16px, 2vw, 24px);
+        }
+        .audience-card {
+            display: grid;
+            grid-template-columns: minmax(190px, 0.72fr) minmax(0, 1.28fr);
+            gap: clamp(18px, 3vw, 34px);
+            align-items: center;
+        }
+        .audience-highlight {
+            display: grid;
+            gap: 8px;
+            justify-items: center;
+            text-align: center;
+        }
+        .audience-bars h4 {
+            margin-bottom: 18px;
+        }
         .chart-card {
             padding: clamp(22px, 3vw, 34px);
             border: 1px solid rgba(163, 151, 144, 0.28);
@@ -1118,6 +1143,17 @@
         #portafolio .flex.justify-between {
             margin-bottom: 0 !important;
         }
+        .gallery-meta {
+            gap: 12px;
+        }
+        .gallery-meta p,
+        .gallery-meta span {
+            white-space: nowrap;
+        }
+        .experience-copy {
+            max-width: 42rem;
+            color: #554A4A;
+        }
         #contacto .mt-8 {
             margin-top: 16px !important;
         }
@@ -1405,6 +1441,19 @@
             .chart-grid {
                 grid-template-columns: 1fr;
             }
+            .metrics-main-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 8px;
+            }
+            .audience-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+            .audience-card {
+                grid-template-columns: minmax(92px, 0.6fr) minmax(0, 1.4fr);
+                gap: 12px;
+                align-items: center;
+            }
             .donut-wrap {
                 grid-template-columns: 1fr;
             }
@@ -1425,6 +1474,16 @@
                 padding-top: 12px !important;
                 padding-bottom: 0 !important;
             }
+            .gallery-meta p,
+            .gallery-meta span {
+                font-size: 8px !important;
+                letter-spacing: 0.14em !important;
+            }
+            .experience-copy {
+                max-width: 100%;
+                font-size: 1rem;
+                line-height: 1.5;
+            }
             #contacto {
                 padding-top: 8px !important;
                 padding-bottom: 92px !important;
@@ -1436,6 +1495,58 @@
             }
             #metricas.space-y-12 > * + * {
                 margin-top: 14px !important;
+            }
+            #metricas .stat-card,
+            #metricas .chart-card {
+                padding: 14px !important;
+                border-radius: 22px;
+            }
+            #metricas .font-display-lg.text-5xl {
+                font-size: 1.75rem;
+                line-height: 1;
+            }
+            #metricas .stat-card:nth-child(3) .font-display-lg.text-5xl {
+                font-size: 1.45rem;
+                letter-spacing: -0.04em;
+            }
+            #metricas .text-xl {
+                font-size: 0.8rem;
+            }
+            #metricas .text-label-caps,
+            #metricas .text-\[10px\] {
+                font-size: 8px;
+                line-height: 1.15;
+                letter-spacing: 0.08em;
+            }
+            #metricas .bar-row {
+                grid-template-columns: 48px 1fr 38px;
+                gap: 8px;
+                margin-top: 10px;
+                font-size: 11px;
+            }
+            #metricas .bar-track {
+                height: 8px;
+            }
+            #metricas .donut-wrap {
+                grid-template-columns: 82px 1fr;
+                gap: 12px;
+            }
+            #metricas .donut {
+                width: 82px;
+                height: 82px;
+            }
+            #metricas .donut::after {
+                inset: 17px;
+            }
+            #metricas .legend-item {
+                gap: 7px;
+                margin: 6px 0;
+                font-size: 12px;
+            }
+            #metricas .chart-card h4,
+            #metricas .audience-bars h4 {
+                margin-bottom: 10px;
+                font-size: 9px;
             }
             .reel-stack {
                 display: block;
@@ -1591,7 +1702,7 @@
         </article>
     </div>
     <div id="portafolio" class="overflow-hidden pt-8">
-        <div class="flex justify-between items-end">
+        <div class="flex justify-between items-end gallery-meta">
             <p class="font-label-caps text-[10px] text-primary uppercase tracking-[0.28em]">Galería scroll</p>
             <span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-[0.2em]">Desliza horizontal</span>
         </div>
@@ -1607,8 +1718,7 @@
     <div class="space-y-2 motion-left">
         <p class="font-label-caps text-[10px] text-primary uppercase tracking-[0.28em]">Portafolio</p>
         <h3 class="font-headline-md text-headline-md text-on-surface">Colaboraciones 2023-2026</h3>
-        <p class="font-body-md text-on-surface-variant">Portafolio de colaboraciones (2023 - 2026)</p>
-        <p class="font-body-lg text-on-surface-variant max-w-3xl">Experiencia en gastronomía, moda, estilo de vida, bienestar y eventos.</p>
+        <p class="font-body-lg text-on-surface-variant experience-copy">Colaboraciones con marcas de gastronomía, moda, bienestar, mascotas y lifestyle, desarrolladas desde una mirada visual auténtica y orientada a resultados.</p>
     </div>
     <div class="space-y-6">
         <div class="collab-carousel" aria-label="Carrusel de colaboraciones con foto">
@@ -1651,64 +1761,53 @@
         <span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-[0.2em]">Media Kit</span>
     </div>
 
-    <!-- Seguidores -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12 border-b border-outline-variant pb-12">
-        <div class="space-y-2">
-            <div class="flex items-center gap-2 text-primary">
-                <p class="font-label-caps uppercase">Instagram (@ame_padilla26)</p>
-            </div>
-            <p class="font-display-lg text-4xl text-on-surface"><span class="counter" data-count="1379">0</span> <span class="text-xl text-on-surface-variant font-body-md">seguidores</span></p>
+    <div class="metrics-main-grid">
+        <div class="stat-card skill-stat-card motion-pop">
+            <p class="font-label-caps text-label-caps text-primary uppercase">Instagram</p>
+            <p class="font-display-lg text-5xl text-on-surface"><span class="counter" data-count="1379">0</span> <span class="text-xl text-on-surface-variant font-body-md">seguidores</span></p>
+            <p class="font-label-caps text-[10px] text-on-surface-variant uppercase tracking-[0.1em]">@ame_padilla26</p>
         </div>
-        <div class="space-y-2">
-            <div class="flex items-center gap-2 text-primary">
-                <p class="font-label-caps uppercase">TikTok (@ame_padilla)</p>
-            </div>
-            <p class="font-display-lg text-4xl text-on-surface"><span class="counter" data-count="150">0</span> <span class="text-xl text-on-surface-variant font-body-md">seguidores</span></p>
-            <p class="font-label-caps text-[10px] text-on-surface-variant uppercase">Vida cotidiana y trends</p>
+        <div class="stat-card skill-stat-card motion-pop">
+            <p class="font-label-caps text-label-caps text-primary uppercase">TikTok</p>
+            <p class="font-display-lg text-5xl text-on-surface"><span class="counter" data-count="150">0</span> <span class="text-xl text-on-surface-variant font-body-md">seguidores</span></p>
+            <p class="font-label-caps text-[10px] text-on-surface-variant uppercase tracking-[0.1em]">@ame_padilla</p>
         </div>
-    </div>
-
-    <!-- 1. Tarjetas de Impacto -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <div class="stat-card motion-pop">
+        <div class="stat-card skill-stat-card motion-pop">
             <p class="font-label-caps text-label-caps text-primary uppercase">Alcance destacado</p>
             <p class="font-display-lg text-5xl text-on-surface"><span class="counter" data-count="15800">0</span><span class="text-primary">+</span></p>
             <p class="font-label-caps text-[10px] text-on-surface-variant uppercase tracking-[0.1em]">Visualizaciones en Reels</p>
         </div>
-        <div class="stat-card skill-stat-card motion-pop">
-            <p class="font-label-caps text-label-caps text-primary uppercase">Audiencia joven</p>
-            <p class="font-display-lg text-5xl text-on-surface"><span class="counter" data-count="85.4" data-decimals="1">0</span><span class="text-primary">%</span></p>
-            <p class="font-label-caps text-[10px] text-on-surface-variant uppercase tracking-[0.1em]">Público entre 18 y 34 años</p>
-        </div>
-        <div class="stat-card motion-pop">
-            <p class="font-label-caps text-label-caps text-primary uppercase">Enfoque de contenido</p>
-            <p class="font-display-lg text-5xl text-on-surface">UGC</p>
-            <p class="font-label-caps text-[10px] text-on-surface-variant uppercase tracking-[0.1em]">Lifestyle, marcas y comunidad</p>
-        </div>
     </div>
 
-    <div class="chart-grid pt-8">
-        <article class="chart-card motion-pop">
-            <h4>Audiencia por edad</h4>
-            <div class="bar-row">
-                <span>18-24</span>
-                <div class="bar-track"><div class="bar-fill" style="width: 45%"></div></div>
-                <strong>45.0%</strong>
+    <div class="audience-grid pt-8">
+        <article class="chart-card audience-card motion-pop">
+            <div class="audience-highlight">
+                <p class="font-label-caps text-label-caps text-primary uppercase">Audiencia joven</p>
+                <p class="font-display-lg text-5xl text-on-surface"><span class="counter" data-count="85.4" data-decimals="1">0</span><span class="text-primary">%</span></p>
+                <p class="font-label-caps text-[10px] text-on-surface-variant uppercase tracking-[0.1em]">Público entre 18 y 34 años</p>
             </div>
-            <div class="bar-row">
-                <span>25-34</span>
-                <div class="bar-track"><div class="bar-fill" style="width: 40.4%"></div></div>
-                <strong>40.4%</strong>
-            </div>
-            <div class="bar-row">
-                <span>35-44</span>
-                <div class="bar-track"><div class="bar-fill" style="width: 7.2%; opacity: 0.72"></div></div>
-                <strong>7.2%</strong>
-            </div>
-            <div class="bar-row">
-                <span>45-54</span>
-                <div class="bar-track"><div class="bar-fill" style="width: 3.1%; opacity: 0.55"></div></div>
-                <strong>3.1%</strong>
+            <div class="audience-bars">
+                <h4>Audiencia por edad</h4>
+                <div class="bar-row">
+                    <span>18-24</span>
+                    <div class="bar-track"><div class="bar-fill" style="width: 45%"></div></div>
+                    <strong>45.0%</strong>
+                </div>
+                <div class="bar-row">
+                    <span>25-34</span>
+                    <div class="bar-track"><div class="bar-fill" style="width: 40.4%"></div></div>
+                    <strong>40.4%</strong>
+                </div>
+                <div class="bar-row">
+                    <span>35-44</span>
+                    <div class="bar-track"><div class="bar-fill" style="width: 7.2%; opacity: 0.72"></div></div>
+                    <strong>7.2%</strong>
+                </div>
+                <div class="bar-row">
+                    <span>45-54</span>
+                    <div class="bar-track"><div class="bar-fill" style="width: 3.1%; opacity: 0.55"></div></div>
+                    <strong>3.1%</strong>
+                </div>
             </div>
         </article>
         <article class="chart-card motion-pop">
@@ -1718,7 +1817,6 @@
                 <div>
                     <div class="legend-item"><span class="legend-dot" style="--dot: var(--chart-pink)"></span><strong>56%</strong> Mujeres</div>
                     <div class="legend-item"><span class="legend-dot" style="--dot: #111111"></span><strong>44%</strong> Hombres</div>
-                    <p class="font-body-md text-sm text-on-surface-variant mt-4">Audiencia balanceada para campañas lifestyle, gastronomía, moda y bienestar.</p>
                 </div>
             </div>
         </article>
