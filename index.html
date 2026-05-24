@@ -10,6 +10,7 @@
 <meta property="og:type" content="website"/>
 <meta name="theme-color" content="#FDFBF7"/>
 <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
         :root {
             --background: #FDFBF7;
             --surface: #FDFBF7;
@@ -1300,8 +1301,7 @@
             gap: 10px;
             border: 0;
             border-radius: 999px;
-            background: transparent !important;
-            backdrop-filter: blur(18px);
+            background: #FAF6EE !important;
             box-shadow: none;
         }
         nav.fixed.bottom-0 a {
@@ -1310,9 +1310,8 @@
             padding-inline: 18px;
             border: 1px solid rgba(163, 151, 144, 0.24);
             border-radius: 999px;
-            background: rgba(253, 251, 247, 0.9);
+            background: #FAF6EE;
             box-shadow: 0 14px 42px rgba(17, 17, 17, 0.12);
-            backdrop-filter: blur(14px);
         }
         @media (max-width: 768px) {
             .hero-scroll-bg {
@@ -1648,15 +1647,233 @@
         }
     </style>
 <style>
-    body {
-      min-height: max(884px, 100dvh);
-    }
-    body.bg-background {
-      background:
-        radial-gradient(circle at 18% 8%, rgba(200, 130, 132, 0.12), transparent 28rem),
-        linear-gradient(180deg, #FDFBF7 0%, #F7F0E8 48%, #FDFBF7 100%);
-    }
-  </style>
+        /* DESIGN SYSTEM OVERRIDES & ADVANCED GLASSMORPHISM */
+        :root {
+            --background: #FCF9F4;
+            --surface: #FCF9F4;
+            --surface-container: #F4EFE6;
+            --surface-container-low: #FAF6EE;
+            --surface-container-high: #EDE5D9;
+            --surface-container-lowest: #FFFFFF;
+            --surface-container-highest: #E6DED1;
+            --surface-variant: #EFE8DD;
+            --primary: #C57D80;
+            --chart-pink: #E7AFBA;
+            --chart-pink-soft: rgba(231, 175, 186, 0.22);
+            --secondary-container: #F3E0E0;
+            --on-background: #191414;
+            --on-surface: #191414;
+            --on-surface-variant: #5B4E4E;
+            --on-primary: #ffffff;
+            --on-secondary-container: #4D2B2D;
+            --inverse-on-surface: #FCF9F4;
+            --outline-variant: #D5CAB9;
+            --font-family-body: 'Inter', system-ui, -apple-system, sans-serif;
+            --font-family-title: 'Outfit', sans-serif;
+        }
+
+        body, p, li, span, a, div, input, textarea, button {
+            font-family: var(--font-family-body) !important;
+        }
+        h1, h2, h3, h4, h5, h6, .font-headline-md, .font-headline-lg, .font-display-lg, .font-label-caps, .ig-name, .story-title, .collab-card-body h4, .chapter-number {
+            font-family: var(--font-family-title) !important;
+            font-weight: 800 !important;
+        }
+        .font-label-caps {
+            letter-spacing: 0.14em !important;
+        }
+
+        /* Dynamic Mesh Background */
+        @keyframes mesh-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        body {
+            min-height: max(884px, 100dvh);
+            background:
+                radial-gradient(circle at 18% 8%, rgba(197, 125, 128, 0.12), transparent 28rem),
+                linear-gradient(180deg, #FCF9F4 0%, #F5EFE6 48%, #FCF9F4 100%) !important;
+            background-size: 200% 200% !important;
+            animation: mesh-shift 15s ease infinite !important;
+            background-color: var(--background) !important;
+        }
+
+        /* Frosted Glassmorphism Cards */
+        .info-card, .chart-card, .stat-card, .ig-profile-card, #experiencia > .grid {
+            background: rgba(252, 249, 244, 0.65) !important;
+            backdrop-filter: blur(20px) saturate(120%) !important;
+            -webkit-backdrop-filter: blur(20px) saturate(120%) !important;
+            border: 1px solid rgba(197, 125, 128, 0.18) !important;
+            box-shadow: 0 20px 48px rgba(25, 20, 20, 0.05), inset 0 1px 1px rgba(255, 255, 255, 0.8) !important;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease, border-color 0.4s ease !important;
+        }
+        .info-card.dark {
+            background: rgba(25, 20, 20, 0.92) !important;
+            border: 1px solid rgba(255, 255, 255, 0.12) !important;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.16) !important;
+        }
+        .info-card:hover, .chart-card:hover, .stat-card:hover {
+            transform: translateY(-6px) scale(1.01) !important;
+            border-color: rgba(197, 125, 128, 0.38) !important;
+            box-shadow: 0 28px 64px rgba(25, 20, 20, 0.08) !important;
+        }
+
+        /* DOCK DE NAVEGACIÓN FLOTANTE (iOS/macOS style) */
+        nav.fixed.bottom-0 {
+            left: 50% !important;
+            bottom: 24px !important;
+            width: auto !important;
+            transform: translateX(-50%) !important;
+            display: flex !important;
+            align-items: center !important;
+            gap: 8px !important;
+            padding: 8px !important;
+            border: 1px solid rgba(197, 125, 128, 0.24) !important;
+            border-radius: 999px !important;
+            background: #FCF9F4 !important;
+            box-shadow: 0 20px 48px rgba(25, 20, 20, 0.12), inset 0 1px 1px rgba(255, 255, 255, 0.9) !important;
+            z-index: 999 !important;
+        }
+        nav.fixed.bottom-0 a {
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            min-width: 124px !important;
+            min-height: 42px !important;
+            padding-inline: 16px !important;
+            border: 1px solid transparent !important;
+            border-radius: 999px !important;
+            background: transparent !important;
+            color: var(--on-surface-variant) !important;
+            box-shadow: none !important;
+            backdrop-filter: none !important;
+            transform: none !important;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+        }
+        nav.fixed.bottom-0 a:hover {
+            color: var(--primary) !important;
+            background: rgba(197, 125, 128, 0.08) !important;
+        }
+        nav.fixed.bottom-0 a.bg-secondary-container {
+            background: var(--primary) !important;
+            color: #ffffff !important;
+            box-shadow: 0 10px 24px rgba(197, 125, 128, 0.25) !important;
+        }
+        @media (max-width: 768px) {
+            nav.fixed.bottom-0 {
+                bottom: 16px !important;
+                width: calc(100% - 32px) !important;
+                max-width: 440px !important;
+                gap: 4px !important;
+                padding: 6px !important;
+            }
+            nav.fixed.bottom-0 a {
+                min-width: 0 !important;
+                flex: 1 !important;
+                padding-inline: 6px !important;
+                min-height: 38px !important;
+            }
+            nav.fixed.bottom-0 a span {
+                font-size: 9px !important;
+                font-weight: 800 !important;
+                letter-spacing: 0.05em !important;
+            }
+        }
+
+        /* NATIVE SCROLL-DRIVEN ANIMATIONS OVERRIDES */
+        @supports ((animation-timeline: view()) and (animation-range: entry)) {
+            @keyframes scroll-fade-in {
+                from { opacity: 0; transform: translateY(35px) scale(0.95); }
+                to { opacity: 1; transform: translateY(0) scale(1); }
+            }
+            @keyframes scroll-slide-left {
+                from { opacity: 0; transform: translateX(-40px); }
+                to { opacity: 1; transform: translateX(0); }
+            }
+            @keyframes scroll-slide-right {
+                from { opacity: 0; transform: translateX(40px); }
+                to { opacity: 1; transform: translateX(0); }
+            }
+            
+            .fade-in-up, .motion-pop {
+                animation: scroll-fade-in auto linear both !important;
+                animation-timeline: view() !important;
+                animation-range: entry 5% cover 30% !important;
+                transition: none !important;
+            }
+            .motion-left {
+                animation: scroll-slide-left auto linear both !important;
+                animation-timeline: view() !important;
+                animation-range: entry 5% cover 35% !important;
+                transition: none !important;
+            }
+            .motion-right {
+                animation: scroll-slide-right auto linear both !important;
+                animation-timeline: view() !important;
+                animation-range: entry 5% cover 35% !important;
+                transition: none !important;
+            }
+
+            
+            /* Indicador de progreso de scroll nativo */
+            .scroll-progress {
+                transform: none !important;
+                animation: grow-progress linear both !important;
+                animation-timeline: scroll() !important;
+            }
+            @keyframes grow-progress {
+                from { transform: scaleX(0); }
+                to { transform: scaleX(1); }
+            }
+            
+            /* Parallax nativo en el Hero */
+            @keyframes hero-parallax {
+                to { transform: translate3d(0, 110px, 0); }
+            }
+            @keyframes bg-parallax {
+                to { transform: translate3d(0, 60px, 0); }
+            }
+            
+            @media (min-width: 769px) {
+                .ig-profile-card.motion-right.visible {
+                    animation: hero-parallax linear both !important;
+                    animation-timeline: scroll() !important;
+                    animation-range: 0px 100vh !important;
+                    transform: none !important;
+                }
+                .hero-scroll-bg {
+                    animation: bg-parallax linear both !important;
+                    animation-timeline: scroll() !important;
+                    animation-range: 0px 100vh !important;
+                }
+            }
+
+
+
+            /* Easing de entrada Elástica Cascading */
+            .fade-in-up {
+                opacity: 0;
+                transform: translate3d(0, 42px, 0) scale(0.96);
+                transition: opacity 0.85s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+            }
+            .fade-in-up.visible {
+                opacity: 1;
+                transform: translate3d(0, 0, 0) scale(1);
+            }
+
+            /* Mejoras de Perspectiva 3D */
+            .info-card, .chart-card, .stat-card {
+                transform-style: preserve-3d;
+                will-change: transform;
+                transition: transform 0.22s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.22s ease, border-color 0.3s ease;
+            }
+            .info-card:hover, .chart-card:hover, .stat-card:hover {
+                border-color: rgba(197, 125, 128, 0.45) !important;
+                box-shadow: 0 32px 85px rgba(197, 125, 128, 0.12) !important;
+            }
+        }
+    </style>
   </head>
 <body class="bg-background text-on-background selection:bg-primary-fixed selection:text-on-primary-fixed">
 <div class="scroll-progress" aria-hidden="true"></div>
@@ -1734,6 +1951,8 @@
         </article>
     </div>
     <div id="portafolio" class="overflow-hidden pt-8">
+
+
         <div class="flex justify-between items-end gallery-meta">
             <p class="font-label-caps text-[10px] text-primary uppercase tracking-[0.28em]">Galería scroll</p>
             <span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-[0.2em]">Desliza horizontal</span>
@@ -1857,15 +2076,15 @@
 </section>
 </main>
 <!-- BottomNavBar -->
-<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe bg-surface dark:bg-surface-dim shadow-[0_-40px_40px_rgba(126,85,66,0.04)] rounded-t-full">
-<a href="#experiencia" class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-6 py-1 active:scale-95 transition-transform duration-200 cursor-pointer">
-<span class="font-label-caps text-[10px] uppercase">Colaboraciones</span>
+<nav class="fixed bottom-0 z-50">
+<a href="#experiencia" class="bg-secondary-container">
+<span class="font-label-caps uppercase">Colaboraciones</span>
 </a>
-<a href="#metricas" class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors duration-300 active:scale-95 transition-transform duration-200 cursor-pointer">
-<span class="font-label-caps text-[10px] uppercase">Métricas</span>
+<a href="#metricas">
+<span class="font-label-caps uppercase">Métricas</span>
 </a>
-<a href="#contacto" class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors duration-300 active:scale-95 transition-transform duration-200 cursor-pointer">
-<span class="font-label-caps text-[10px] uppercase">Contacto</span>
+<a href="#contacto">
+<span class="font-label-caps uppercase">Contacto</span>
 </a>
 </nav>
 <!-- Footer -->
@@ -1906,6 +2125,9 @@
   </a>
 </div>
 </footer>
+
+
+
 <script>
     document.addEventListener("DOMContentLoaded", () => {
         const progressBar = document.querySelector('.scroll-progress');
@@ -1995,9 +2217,7 @@
             .replaceAll("'", '&#039;');
 
         const renderInstagramPosts = (posts, sourceLabel = 'archivo') => {
-            const imagePosts = posts
-                .filter((post) => post?.image_url)
-                ;
+            const imagePosts = posts.filter((post) => post?.image_url);
 
             if (!imagePosts.length) {
                 if (instagramFeed) {
@@ -2164,16 +2384,56 @@
             scrollFrame = requestAnimationFrame(() => {
                 updateProgress();
                 updateActiveNav();
-                const y = window.scrollY;
-                if (heroBg && y < window.innerHeight * 1.2) {
-                    heroBg.style.transform = `translate3d(0, ${y * 0.045}px, 0)`;
-                }
-                if (igProfileCard && window.innerWidth > 768 && y < window.innerHeight * 1.2) {
-                    igProfileCard.style.setProperty('--ig-parallax-y', `${y * 0.075}px`);
+                
+                // Solo ejecutar parallax en JS si no hay soporte nativo de CSS scroll-driven animations
+                const hasNativeScrollAnims = CSS.supports('(animation-timeline: view()) and (animation-range: entry)');
+                if (!hasNativeScrollAnims) {
+                    const y = window.scrollY;
+                    if (heroBg && y < window.innerHeight * 1.2) {
+                        heroBg.style.transform = `translate3d(0, ${y * 0.045}px, 0)`;
+                    }
+                    if (igProfileCard && window.innerWidth > 768 && y < window.innerHeight * 1.2) {
+                        igProfileCard.style.setProperty('--ig-parallax-y', `${y * 0.075}px`);
+                    }
                 }
                 scrollFrame = null;
             });
         }, { passive: true });
+
+        /* ==========================================
+           MICRO-TILT INTERACTIVO 3D (WOW EFFECT)
+           ========================================== */
+        const tiltCards = document.querySelectorAll('.info-card, .chart-card, .stat-card');
+
+        tiltCards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const cardRect = card.getBoundingClientRect();
+                
+                // Coordenadas relativas del cursor dentro de la tarjeta
+                const cardX = e.clientX - cardRect.left;
+                const cardY = e.clientY - cardRect.top;
+                
+                // Mapear a rango de -0.5 a 0.5
+                const normalizedX = (cardX / cardRect.width) - 0.5;
+                const normalizedY = (cardY / cardRect.height) - 0.5;
+                
+                // Ángulo máximo de inclinación (4 grados para elegancia sutil)
+                const maxRotation = 4;
+                
+                // Calcular ángulos (invertido en eje Y para dirección física intuitiva)
+                const rotateX = -normalizedY * maxRotation;
+                const rotateY = normalizedX * maxRotation;
+                
+                // Aplicar transformaciones 3D sutiles con aceleración por GPU
+                card.style.transform = `perspective(800px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.025, 1.025, 1.025)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                // Restaurar posición y escala inicial suavemente
+                card.style.transform = 'perspective(800px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+            });
+        });
+
     });
 </script>
 </body></html>
