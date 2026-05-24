@@ -38,6 +38,11 @@
             margin: 0;
             font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         }
+        html,
+        body {
+            width: 100%;
+            overflow-x: hidden;
+        }
         a { color: inherit; text-decoration: none; }
         img, svg { display: block; max-width: 100%; }
         .scroll-smooth { scroll-behavior: smooth; }
@@ -1694,6 +1699,49 @@
             animation: mesh-shift 15s ease infinite !important;
             background-color: var(--background) !important;
         }
+        main {
+            overflow-x: clip;
+        }
+        #metricas {
+            background:
+                radial-gradient(circle at 88% 12%, rgba(197, 125, 128, 0.10), transparent 18rem),
+                linear-gradient(180deg, #FFFFFF 0%, #F6EFE6 100%) !important;
+            border-block: 1px solid rgba(197, 125, 128, 0.12);
+        }
+        #perfil {
+            background:
+                radial-gradient(circle at 10% 12%, rgba(197, 125, 128, 0.11), transparent 18rem),
+                linear-gradient(180deg, rgba(252, 249, 244, 0) 0%, rgba(246, 239, 230, 0.72) 100%);
+        }
+        #experiencia {
+            background:
+                radial-gradient(circle at 12% 18%, rgba(197, 125, 128, 0.22), transparent 20rem),
+                linear-gradient(135deg, #211B1B 0%, #3A3032 58%, #201A1A 100%) !important;
+            color: #FCF9F4;
+            border-block: 1px solid rgba(25, 20, 20, 0.18);
+        }
+        #experiencia h3,
+        #experiencia .experience-copy,
+        #experiencia .collab-hint {
+            color: rgba(252, 249, 244, 0.88) !important;
+        }
+        #experiencia .font-label-caps {
+            color: #E7AFBA !important;
+        }
+        #experiencia .collab-card {
+            border-color: rgba(255, 255, 255, 0.12);
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.18);
+        }
+        #contacto {
+            background:
+                radial-gradient(circle at 50% 0%, rgba(37, 211, 102, 0.12), transparent 18rem),
+                linear-gradient(180deg, #FAF6EE 0%, #F0E8DD 100%) !important;
+            border-top: 1px solid rgba(37, 211, 102, 0.14);
+        }
+        #contacto .contact-social h4,
+        #contacto .contact-social a {
+            color: #1F8F49 !important;
+        }
 
         /* Frosted Glassmorphism Cards */
         .info-card, .chart-card, .stat-card, .ig-profile-card, #experiencia > .grid {
@@ -1716,13 +1764,13 @@
         /* DOCK DE NAVEGACIÓN FLOTANTE (iOS/macOS style) */
         nav.fixed.bottom-0 {
             left: 50% !important;
-            bottom: 24px !important;
+            bottom: 20px !important;
             width: auto !important;
             transform: translateX(-50%) !important;
             display: flex !important;
             align-items: center !important;
             gap: 8px !important;
-            padding: 8px !important;
+            padding: 7px !important;
             border: 1px solid rgba(197, 125, 128, 0.24) !important;
             border-radius: 999px !important;
             background: #FCF9F4 !important;
@@ -1733,9 +1781,9 @@
             display: inline-flex !important;
             align-items: center !important;
             justify-content: center !important;
-            min-width: 124px !important;
-            min-height: 42px !important;
-            padding-inline: 16px !important;
+            min-width: 112px !important;
+            min-height: 40px !important;
+            padding-inline: 14px !important;
             border: 1px solid transparent !important;
             border-radius: 999px !important;
             background: transparent !important;
@@ -1755,23 +1803,195 @@
             box-shadow: 0 10px 24px rgba(197, 125, 128, 0.25) !important;
         }
         @media (max-width: 768px) {
+            html,
+            body {
+                max-width: 100%;
+                overflow-x: hidden !important;
+            }
+            #inicio > .relative {
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+                width: 100vw !important;
+                max-width: 100vw !important;
+                overflow: hidden;
+                padding-inline: 16px !important;
+            }
+            .hero-topbar {
+                left: 0 !important;
+                right: 0 !important;
+                width: 100vw !important;
+                padding-inline: 16px !important;
+                justify-content: flex-start !important;
+            }
+            .hero-copy {
+                order: 1;
+                max-width: 358px !important;
+                width: min(100%, 358px) !important;
+                margin-left: 0 !important;
+                margin-right: 0 !important;
+            }
+            .ig-profile-card {
+                order: 2;
+                width: min(calc(100vw - 32px), 358px) !important;
+                max-width: 358px !important;
+                margin-left: 0 !important;
+                margin-right: 0 !important;
+            }
+            .hero-copy h1 {
+                max-width: 9ch;
+                font-size: clamp(64px, 19vw, 84px) !important;
+                line-height: 0.92 !important;
+                letter-spacing: -0.035em !important;
+            }
+            .hero-copy p {
+                font-size: 9px !important;
+                letter-spacing: 0.16em !important;
+            }
+            .ig-stats {
+                grid-template-columns: minmax(74px, 0.85fr) minmax(62px, 0.72fr) minmax(76px, 0.9fr);
+                gap: 4px;
+            }
+            .ig-stats strong {
+                font-size: 16px !important;
+            }
+            .ig-stats span {
+                font-size: 7px !important;
+                letter-spacing: 0.08em !important;
+            }
+            .ig-bio {
+                overflow-wrap: anywhere;
+            }
+            .hero-socials {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                width: min(calc(100vw - 32px), 358px) !important;
+                max-width: 358px;
+                gap: 8px;
+            }
+            .hero-social-btn {
+                width: 100%;
+                flex: initial;
+                min-width: 0;
+                justify-content: center;
+                padding-inline: 8px !important;
+            }
+            .hero-social-btn span {
+                min-width: 0;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+            #metricas .flex.justify-between {
+                align-items: flex-start;
+                gap: 12px;
+            }
+            #perfil > .space-y-2 {
+                position: relative;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 16px;
+            }
+            #perfil > .space-y-2::after {
+                content: "Desliza";
+                flex: 0 0 auto;
+                padding: 9px 13px;
+                border: 1px solid rgba(197, 125, 128, 0.28);
+                border-radius: 999px;
+                background: rgba(255, 255, 255, 0.72);
+                color: #C57D80;
+                font-size: 9px;
+                font-weight: 900;
+                letter-spacing: 0.14em;
+                text-transform: uppercase;
+                box-shadow: 0 12px 30px rgba(25, 20, 20, 0.06);
+            }
+            #perfil .block-grid {
+                display: flex !important;
+                grid-template-columns: none !important;
+                gap: 14px !important;
+                width: 100%;
+                max-width: none;
+                margin-inline: 0 !important;
+                overflow-x: auto;
+                padding: 4px 48px 22px 24px;
+                margin-left: -24px !important;
+                margin-right: -24px !important;
+                scroll-padding-left: 24px;
+                scroll-snap-type: x mandatory;
+                scrollbar-width: none;
+            }
+            #perfil .block-grid::-webkit-scrollbar {
+                display: none;
+            }
+            #perfil .info-card,
+            #perfil .info-card.wide,
+            #perfil .info-card.centered {
+                flex: 0 0 min(76vw, 306px);
+                min-height: 310px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                text-align: center !important;
+                grid-column: auto !important;
+                scroll-snap-align: start;
+            }
+            #perfil .info-card.wide {
+                flex-basis: min(80vw, 318px);
+            }
+            #perfil .info-card.dark {
+                background:
+                    radial-gradient(circle at 90% 12%, rgba(231, 175, 186, 0.18), transparent 11rem),
+                    #211B1B !important;
+            }
+            #perfil .info-card h4 {
+                max-width: 12ch;
+                margin-left: auto;
+                margin-right: auto;
+            }
+            #perfil .info-card p {
+                margin: 0;
+                max-width: 24ch;
+            }
+            #perfil .info-card .tag-list {
+                justify-content: center;
+            }
+            #perfil .info-card .tag-list span {
+                text-align: center;
+            }
+            .story-actions {
+                width: 100%;
+                max-width: 358px;
+            }
+            .story-button {
+                flex: 1 1 0;
+                min-width: 0;
+                padding-inline: 10px !important;
+                letter-spacing: 0.1em !important;
+            }
             nav.fixed.bottom-0 {
-                bottom: 16px !important;
-                width: calc(100% - 32px) !important;
-                max-width: 440px !important;
+                bottom: 12px !important;
+                left: 16px !important;
+                right: auto !important;
+                width: min(calc(100vw - 32px), 358px) !important;
+                max-width: 390px !important;
+                transform: none !important;
                 gap: 4px !important;
-                padding: 6px !important;
+                padding: 5px !important;
             }
             nav.fixed.bottom-0 a {
                 min-width: 0 !important;
                 flex: 1 !important;
-                padding-inline: 6px !important;
-                min-height: 38px !important;
+                padding-inline: 4px !important;
+                min-height: 36px !important;
             }
             nav.fixed.bottom-0 a span {
-                font-size: 9px !important;
+                font-size: 8px !important;
                 font-weight: 800 !important;
-                letter-spacing: 0.05em !important;
+                letter-spacing: 0.035em !important;
+                white-space: nowrap;
             }
         }
 
@@ -2025,7 +2245,7 @@
 <!-- BottomNavBar -->
 <nav class="fixed bottom-0 z-50">
 <a href="#experiencia" class="bg-secondary-container">
-<span class="font-label-caps uppercase">Colaboraciones</span>
+<span class="font-label-caps uppercase">Colabs</span>
 </a>
 <a href="#metricas">
 <span class="font-label-caps uppercase">Métricas</span>
