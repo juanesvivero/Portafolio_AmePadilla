@@ -147,7 +147,7 @@
         .bg-secondary-container { background: var(--secondary-container); }
         .bg-on-surface { background: var(--on-surface); }
         .bg-\[\#111111\] { background: #111111; }
-        .bg-\[\#25D366\] { background: #25D366; }
+        .bg-\[\#25D366\] { background: #8F3F51; }
         .bg-background\/40 { background: rgba(253, 251, 247, 0.4); }
         .bg-background\/70 { background: rgba(253, 251, 247, 0.7); }
         .bg-gradient-to-t.from-background\/70.via-transparent.to-transparent {
@@ -978,13 +978,81 @@
             background: #ffffff;
             border-color: rgba(163, 151, 144, 0.22);
         }
+        .collab-carousel-shell {
+            position: relative;
+            isolation: isolate;
+        }
+        .collab-carousel-shell::before,
+        .collab-carousel-shell::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            z-index: 2;
+            width: 82px;
+            pointer-events: none;
+        }
+        .collab-carousel-shell::before {
+            left: 0;
+            background: linear-gradient(90deg, var(--background) 0%, rgba(253, 251, 247, 0) 100%);
+        }
+        .collab-carousel-shell::after {
+            right: 0;
+            background: linear-gradient(270deg, var(--background) 0%, rgba(253, 251, 247, 0) 100%);
+        }
         .collab-carousel {
             display: flex;
             gap: 18px;
             overflow-x: auto;
-            padding: 10px 4px 18px;
+            padding: 12px 4px 22px;
+            scrollbar-color: #C88284 rgba(163, 151, 144, 0.18);
             scrollbar-width: thin;
             scroll-snap-type: x proximity;
+        }
+        .collab-carousel::-webkit-scrollbar {
+            height: 8px;
+        }
+        .collab-carousel::-webkit-scrollbar-track {
+            border-radius: 999px;
+            background: rgba(163, 151, 144, 0.16);
+        }
+        .collab-carousel::-webkit-scrollbar-thumb {
+            border-radius: 999px;
+            background: #C88284;
+        }
+        .collab-carousel-nav {
+            position: absolute;
+            right: 18px;
+            top: 18px;
+            z-index: 3;
+            display: inline-flex;
+            gap: 8px;
+            padding: 6px;
+            border: 1px solid rgba(163, 151, 144, 0.28);
+            border-radius: 999px;
+            background: rgba(253, 251, 247, 0.88);
+            box-shadow: 0 16px 40px rgba(17, 17, 17, 0.09);
+            backdrop-filter: blur(12px);
+        }
+        .collab-carousel-nav button {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            border: 0;
+            border-radius: 999px;
+            background: #111111;
+            color: #ffffff;
+            cursor: pointer;
+            transition: transform 180ms ease, background 180ms ease;
+        }
+        .collab-carousel-nav button:hover {
+            transform: translateY(-2px);
+            background: #C88284;
+        }
+        .collab-carousel-nav svg {
+            width: 17px;
+            height: 17px;
         }
         .collab-card {
             min-width: min(74vw, 280px);
@@ -1047,7 +1115,27 @@
             text-transform: uppercase;
         }
         .collab-hint {
-            display: none;
+            width: fit-content;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: -8px auto 0;
+            padding: 9px 14px;
+            border: 1px solid rgba(200, 130, 132, 0.26);
+            border-radius: 999px;
+            background: rgba(245, 230, 232, 0.72);
+            color: #4A2F31;
+            font-size: 9px;
+            font-weight: 900;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+        .collab-hint::after {
+            content: "→";
+            color: #C88284;
+            font-size: 15px;
+            line-height: 1;
         }
         #experiencia > .grid {
             border: 1px solid rgba(163, 151, 144, 0.22);
@@ -1240,7 +1328,7 @@
             color: #fff;
         }
         .contact-btn.whatsapp {
-            background: #25D366;
+            background: #8F3F51;
             color: #fff;
         }
         .contact-btn.disabled {
@@ -1281,10 +1369,10 @@
             gap: 8px;
             margin-top: 8px;
             padding: 0 12px;
-            border: 1px solid rgba(37, 211, 102, 0.28);
+            border: 1px solid rgba(143, 63, 81, 0.22);
             border-radius: 999px;
-            background: rgba(37, 211, 102, 0.08);
-            color: #1f7a3f;
+            background: rgba(143, 63, 81, 0.08);
+            color: #8F3F51;
             font-size: 8px;
             font-weight: 900;
             letter-spacing: 0.12em;
@@ -1593,26 +1681,31 @@
                 padding: 8px 24px 16px;
                 scroll-padding-left: 24px;
             }
+            .collab-carousel-shell::before,
+            .collab-carousel-shell::after {
+                width: 44px;
+            }
+            .collab-carousel-nav {
+                right: 8px;
+                top: 12px;
+                gap: 6px;
+                padding: 5px;
+            }
+            .collab-carousel-nav button {
+                width: 34px;
+                height: 34px;
+            }
             .collab-card {
                 min-width: 78vw;
             }
             .collab-hint {
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                gap: 8px;
                 margin-top: -4px;
-                color: rgba(85, 74, 74, 0.72);
-                font-size: 9px;
-                font-weight: 900;
-                letter-spacing: 0.14em;
-                text-transform: uppercase;
             }
             .collab-hint::after {
-                content: "";
-                width: 34px;
-                height: 1px;
-                background: currentColor;
+                content: "→";
+                width: auto;
+                height: auto;
+                background: transparent;
             }
             .contact-btn {
                 min-height: 96px;
@@ -1734,13 +1827,13 @@
         }
         #contacto {
             background:
-                radial-gradient(circle at 50% 0%, rgba(37, 211, 102, 0.12), transparent 18rem),
+                radial-gradient(circle at 50% 0%, rgba(200, 130, 132, 0.18), transparent 18rem),
                 linear-gradient(180deg, #FAF6EE 0%, #F0E8DD 100%) !important;
-            border-top: 1px solid rgba(37, 211, 102, 0.14);
+            border-top: 1px solid rgba(200, 130, 132, 0.18);
         }
         #contacto .contact-social h4,
         #contacto .contact-social a {
-            color: #1F8F49 !important;
+            color: #8F3F51 !important;
         }
 
         /* Frosted Glassmorphism Cards */
@@ -2139,35 +2232,45 @@
         <p class="font-body-lg text-on-surface-variant experience-copy">Colaboraciones con marcas de gastronomía, moda, bienestar, mascotas y lifestyle, desarrolladas desde una mirada visual auténtica y orientada a resultados.</p>
     </div>
     <div class="space-y-6">
-        <div class="collab-carousel" aria-label="Carrusel de colaboraciones con foto">
-            <article class="collab-card motion-pop">
-                <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-brand-index="0" alt="PABS">
-                <div class="collab-card-body"><h4>PABS</h4><p>Gastronomía</p></div>
-            </article>
-            <article class="collab-card motion-pop">
-                <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-brand-index="3" alt="Sushi Boo">
-                <div class="collab-card-body"><h4>Sushi Boo</h4><p>Gastronomía</p></div>
-            </article>
-            <article class="collab-card motion-pop">
-                <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-brand-index="4" alt="Healthy Girl">
-                <div class="collab-card-body"><h4>Healthy Girl</h4><p>Bienestar</p></div>
-            </article>
-            <article class="collab-card motion-pop">
-                <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-brand-index="5" alt="CANI">
-                <div class="collab-card-body"><h4>CANI</h4><p>Mascotas</p></div>
-            </article>
-            <article class="collab-card other-card motion-pop" aria-label="Colaboraciones sin foto">
-                <div class="collab-card-body">
-                    <h4>Otras</h4>
-                    <p>Colaboraciones</p>
-                    <div class="other-collabs">
-                        <span>LUA</span>
-                        <span>KOVA</span>
-                        <span>Velas Tungurahua</span>
-                        <span>FFF</span>
+        <div class="collab-carousel-shell">
+            <div class="collab-carousel-nav" aria-label="Controles del carrusel">
+                <button type="button" data-carousel-dir="-1" aria-label="Ver colaboración anterior">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+                <button type="button" data-carousel-dir="1" aria-label="Ver siguiente colaboración">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+            </div>
+            <div class="collab-carousel" aria-label="Carrusel de colaboraciones con foto">
+                <article class="collab-card motion-pop">
+                    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-brand-index="0" alt="PABS">
+                    <div class="collab-card-body"><h4>PABS</h4><p>Gastronomía</p></div>
+                </article>
+                <article class="collab-card motion-pop">
+                    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-brand-index="3" alt="Sushi Boo">
+                    <div class="collab-card-body"><h4>Sushi Boo</h4><p>Gastronomía</p></div>
+                </article>
+                <article class="collab-card motion-pop">
+                    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-brand-index="4" alt="Healthy Girl">
+                    <div class="collab-card-body"><h4>Healthy Girl</h4><p>Bienestar</p></div>
+                </article>
+                <article class="collab-card motion-pop">
+                    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-brand-index="5" alt="CANI">
+                    <div class="collab-card-body"><h4>CANI</h4><p>Mascotas</p></div>
+                </article>
+                <article class="collab-card other-card motion-pop" aria-label="Colaboraciones sin foto">
+                    <div class="collab-card-body">
+                        <h4>Otras</h4>
+                        <p>Colaboraciones</p>
+                        <div class="other-collabs">
+                            <span>LUA</span>
+                            <span>KOVA</span>
+                            <span>Velas Tungurahua</span>
+                            <span>FFF</span>
+                        </div>
                     </div>
-                </div>
-            </article>
+                </article>
+            </div>
         </div>
         <p class="collab-hint">Desliza para ver más</p>
     </div>
@@ -2454,6 +2557,23 @@
                     image.src = photo;
                 }
             });
+
+        const collabCarousel = document.querySelector('.collab-carousel');
+        document.querySelectorAll('[data-carousel-dir]').forEach((button) => {
+            button.addEventListener('click', () => {
+                if (!collabCarousel) {
+                    return;
+                }
+
+                const direction = Number(button.dataset.carouselDir);
+                const card = collabCarousel.querySelector('.collab-card');
+                const cardWidth = card ? card.getBoundingClientRect().width : 280;
+                collabCarousel.scrollBy({
+                    left: direction * (cardWidth + 18),
+                    behavior: 'smooth'
+                });
+            });
+        });
 
         const animateCounter = (counter) => {
             const target = Number(counter.dataset.count || 0);
