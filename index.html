@@ -21,6 +21,13 @@
             --surface-container-highest: #E8E2DA;
             --surface-variant: #F0EAE1;
             --primary: #C88284;
+            --primary-deep: #8F3F51;
+            --primary-muted: #B56F78;
+            --rose-soft: #E9B6C1;
+            --rose-wash: #F6E7E4;
+            --cream-warm: #FFF8F4;
+            --cream-card: #FFFDF9;
+            --ink-soft: #4F3E3E;
             --chart-pink: #E9B6C1;
             --chart-pink-soft: rgba(233, 182, 193, 0.2);
             --secondary-container: #F5E6E6;
@@ -631,6 +638,9 @@
             padding: 18px 4px 24px;
             scrollbar-width: thin;
         }
+        .horizontal-showcase.is-auto {
+            scroll-snap-type: none;
+        }
         .horizontal-showcase > div {
             min-width: min(70vw, 330px);
         }
@@ -982,24 +992,6 @@
             position: relative;
             isolation: isolate;
         }
-        .collab-carousel-shell::before,
-        .collab-carousel-shell::after {
-            content: "";
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            z-index: 2;
-            width: 82px;
-            pointer-events: none;
-        }
-        .collab-carousel-shell::before {
-            left: 0;
-            background: linear-gradient(90deg, var(--background) 0%, rgba(253, 251, 247, 0) 100%);
-        }
-        .collab-carousel-shell::after {
-            right: 0;
-            background: linear-gradient(270deg, var(--background) 0%, rgba(253, 251, 247, 0) 100%);
-        }
         .collab-carousel {
             display: flex;
             gap: 18px;
@@ -1008,6 +1000,9 @@
             scrollbar-color: #C88284 rgba(163, 151, 144, 0.18);
             scrollbar-width: thin;
             scroll-snap-type: x proximity;
+        }
+        .collab-carousel.is-auto {
+            scroll-snap-type: none;
         }
         .collab-carousel::-webkit-scrollbar {
             height: 8px;
@@ -1020,39 +1015,26 @@
             border-radius: 999px;
             background: #C88284;
         }
-        .collab-carousel-nav {
-            position: absolute;
-            right: 18px;
-            top: 18px;
-            z-index: 3;
-            display: inline-flex;
-            gap: 8px;
-            padding: 6px;
-            border: 1px solid rgba(163, 151, 144, 0.28);
-            border-radius: 999px;
-            background: rgba(253, 251, 247, 0.88);
-            box-shadow: 0 16px 40px rgba(17, 17, 17, 0.09);
-            backdrop-filter: blur(12px);
+        .collab-carousel-dots {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            margin-top: 12px;
         }
-        .collab-carousel-nav button {
-            width: 38px;
-            height: 38px;
-            display: grid;
-            place-items: center;
+        .collab-carousel-dots button {
+            width: 7px;
+            height: 7px;
+            padding: 0;
             border: 0;
             border-radius: 999px;
-            background: #111111;
-            color: #ffffff;
+            background: rgba(181, 111, 120, 0.28);
             cursor: pointer;
-            transition: transform 180ms ease, background 180ms ease;
+            transition: width 180ms ease, background 180ms ease;
         }
-        .collab-carousel-nav button:hover {
-            transform: translateY(-2px);
-            background: #C88284;
-        }
-        .collab-carousel-nav svg {
-            width: 17px;
-            height: 17px;
+        .collab-carousel-dots button.is-active {
+            width: 22px;
+            background: var(--primary-deep);
         }
         .collab-card {
             min-width: min(74vw, 280px);
@@ -1113,29 +1095,6 @@
             font-weight: 900;
             letter-spacing: 0.1em;
             text-transform: uppercase;
-        }
-        .collab-hint {
-            width: fit-content;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            margin: -8px auto 0;
-            padding: 9px 14px;
-            border: 1px solid rgba(200, 130, 132, 0.26);
-            border-radius: 999px;
-            background: rgba(245, 230, 232, 0.72);
-            color: #4A2F31;
-            font-size: 9px;
-            font-weight: 900;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-        }
-        .collab-hint::after {
-            content: "→";
-            color: #C88284;
-            font-size: 15px;
-            line-height: 1;
         }
         #experiencia > .grid {
             border: 1px solid rgba(163, 151, 144, 0.22);
@@ -1328,8 +1287,10 @@
             color: #fff;
         }
         .contact-btn.whatsapp {
-            background: #8F3F51;
+            border-color: rgba(181, 111, 120, 0.36);
+            background: linear-gradient(135deg, var(--primary-muted) 0%, var(--primary-deep) 100%);
             color: #fff;
+            box-shadow: 0 18px 48px rgba(143, 63, 81, 0.16);
         }
         .contact-btn.disabled {
             opacity: 0.55;
@@ -1369,10 +1330,10 @@
             gap: 8px;
             margin-top: 8px;
             padding: 0 12px;
-            border: 1px solid rgba(143, 63, 81, 0.22);
+            border: 1px solid rgba(181, 111, 120, 0.24);
             border-radius: 999px;
-            background: rgba(143, 63, 81, 0.08);
-            color: #8F3F51;
+            background: rgba(181, 111, 120, 0.10);
+            color: var(--primary-deep);
             font-size: 8px;
             font-weight: 900;
             letter-spacing: 0.12em;
@@ -1680,32 +1641,13 @@
                 margin-inline: -24px;
                 padding: 8px 24px 16px;
                 scroll-padding-left: 24px;
+                scrollbar-width: none;
             }
-            .collab-carousel-shell::before,
-            .collab-carousel-shell::after {
-                width: 44px;
-            }
-            .collab-carousel-nav {
-                right: 8px;
-                top: 12px;
-                gap: 6px;
-                padding: 5px;
-            }
-            .collab-carousel-nav button {
-                width: 34px;
-                height: 34px;
+            .collab-carousel::-webkit-scrollbar {
+                display: none;
             }
             .collab-card {
                 min-width: 78vw;
-            }
-            .collab-hint {
-                margin-top: -4px;
-            }
-            .collab-hint::after {
-                content: "→";
-                width: auto;
-                height: auto;
-                background: transparent;
             }
             .contact-btn {
                 min-height: 96px;
@@ -1808,22 +1750,119 @@
         }
         #experiencia {
             background:
-                radial-gradient(circle at 12% 18%, rgba(197, 125, 128, 0.22), transparent 20rem),
-                linear-gradient(135deg, #211B1B 0%, #3A3032 58%, #201A1A 100%) !important;
-            color: #FCF9F4;
-            border-block: 1px solid rgba(25, 20, 20, 0.18);
+                radial-gradient(circle at 12% 18%, rgba(200, 130, 132, 0.18), transparent 20rem),
+                radial-gradient(circle at 92% 10%, rgba(233, 182, 193, 0.22), transparent 18rem),
+                linear-gradient(180deg, var(--cream-warm) 0%, #F4E7E1 100%) !important;
+            color: #2A2020;
+            border-block: 1px solid rgba(200, 130, 132, 0.16);
         }
         #experiencia h3,
-        #experiencia .experience-copy,
-        #experiencia .collab-hint {
-            color: rgba(252, 249, 244, 0.88) !important;
+        #experiencia .experience-copy {
+            color: var(--ink-soft) !important;
         }
         #experiencia .font-label-caps {
-            color: #E7AFBA !important;
+            color: var(--primary-muted) !important;
+        }
+        #experiencia .collab-carousel {
+            scrollbar-color: var(--primary-muted) rgba(181, 111, 120, 0.14);
+        }
+        #experiencia .collab-carousel::-webkit-scrollbar-track {
+            background: rgba(181, 111, 120, 0.12);
+        }
+        #experiencia .collab-carousel::-webkit-scrollbar-thumb {
+            background: var(--primary-muted);
         }
         #experiencia .collab-card {
-            border-color: rgba(255, 255, 255, 0.12);
-            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.18);
+            border-color: rgba(181, 111, 120, 0.20);
+            background: var(--cream-card);
+            box-shadow: 0 24px 64px rgba(90, 60, 60, 0.10);
+        }
+        #experiencia .collab-card.other-card {
+            background:
+                radial-gradient(circle at 22% 18%, rgba(200, 130, 132, 0.18), transparent 48%),
+                var(--cream-card);
+        }
+        @media (max-width: 767px) {
+            #experiencia {
+                padding-top: 22px !important;
+                padding-bottom: 30px !important;
+            }
+            #experiencia.space-y-10 > * + * {
+                margin-top: 12px !important;
+            }
+            #experiencia h3 {
+                font-size: 1.55rem !important;
+                line-height: 1.08 !important;
+            }
+            #experiencia .experience-copy {
+                max-width: 20rem;
+                font-size: 0.86rem !important;
+                line-height: 1.45 !important;
+            }
+            #experiencia .space-y-6 > * + * {
+                margin-top: 10px !important;
+            }
+            #experiencia .collab-carousel-shell {
+                isolation: auto;
+            }
+            #experiencia .collab-carousel {
+                gap: 10px;
+                margin-inline: -18px;
+                padding: 6px 18px 10px;
+                scroll-padding-left: 18px;
+            }
+            #experiencia .collab-card {
+                min-width: 58vw;
+                max-width: 220px;
+                border-radius: 22px;
+                border-color: rgba(181, 111, 120, 0.24);
+                background: var(--cream-card);
+                box-shadow: 0 12px 28px rgba(90, 60, 60, 0.08);
+            }
+            #experiencia .collab-card img {
+                aspect-ratio: 4 / 4.45;
+            }
+            #experiencia .collab-card-body {
+                padding: 11px 12px 12px;
+            }
+            #experiencia .collab-card-body h4 {
+                font-size: 18px;
+                letter-spacing: -0.02em;
+            }
+            #experiencia .collab-card-body p {
+                margin-top: 5px;
+                font-size: 8px;
+                letter-spacing: 0.1em;
+            }
+            #experiencia .collab-card.other-card {
+                min-height: 238px;
+                padding: 12px;
+            }
+            #experiencia .collab-card.other-card {
+                background:
+                    radial-gradient(circle at 20% 14%, rgba(200, 130, 132, 0.18), transparent 48%),
+                    var(--cream-card);
+            }
+            #experiencia .other-collabs {
+                gap: 7px;
+                margin-top: 12px;
+            }
+            #experiencia .other-collabs span {
+                padding: 7px 9px;
+                font-size: 8px;
+                letter-spacing: 0.08em;
+            }
+            #experiencia .collab-carousel-dots {
+                margin-top: 4px;
+                gap: 6px;
+            }
+            #experiencia .collab-carousel-dots button {
+                width: 6px;
+                height: 6px;
+            }
+            #experiencia .collab-carousel-dots button.is-active {
+                width: 18px;
+            }
         }
         #contacto {
             background:
@@ -1904,36 +1943,37 @@
             #inicio > .relative {
                 display: flex;
                 flex-direction: column;
-                align-items: flex-start;
+                align-items: center;
                 width: 100vw !important;
                 max-width: 100vw !important;
                 overflow: hidden;
-                padding-inline: 16px !important;
+                padding-inline: 18px !important;
             }
             .hero-topbar {
                 left: 0 !important;
                 right: 0 !important;
                 width: 100vw !important;
-                padding-inline: 16px !important;
-                justify-content: flex-start !important;
+                padding-inline: 18px !important;
+                justify-content: center !important;
             }
             .hero-copy {
                 order: 1;
-                max-width: 358px !important;
-                width: min(100%, 358px) !important;
-                margin-left: 0 !important;
-                margin-right: 0 !important;
+                max-width: 390px !important;
+                width: min(100%, 390px) !important;
+                margin-left: auto !important;
+                margin-right: auto !important;
+                text-align: center !important;
             }
             .ig-profile-card {
                 order: 2;
-                width: min(calc(100vw - 32px), 358px) !important;
-                max-width: 358px !important;
-                margin-left: 0 !important;
-                margin-right: 0 !important;
+                width: min(calc(100vw - 36px), 390px) !important;
+                max-width: 390px !important;
+                margin-left: auto !important;
+                margin-right: auto !important;
             }
             .hero-copy h1 {
                 max-width: 9ch;
-                font-size: clamp(64px, 19vw, 84px) !important;
+                font-size: clamp(64px, 18vw, 84px) !important;
                 line-height: 0.92 !important;
                 letter-spacing: -0.035em !important;
             }
@@ -1958,8 +1998,8 @@
             .hero-socials {
                 display: grid;
                 grid-template-columns: repeat(2, minmax(0, 1fr));
-                width: min(calc(100vw - 32px), 358px) !important;
-                max-width: 358px;
+                width: min(calc(100vw - 36px), 390px) !important;
+                max-width: 390px;
                 gap: 8px;
             }
             .hero-social-btn {
@@ -1974,6 +2014,32 @@
                 overflow: hidden;
                 text-overflow: ellipsis;
                 white-space: nowrap;
+            }
+            .story-actions {
+                width: 100%;
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+            }
+            .story-button {
+                width: 100%;
+                min-width: 0;
+                padding-inline: 10px !important;
+                white-space: nowrap;
+            }
+            #perfil,
+            #experiencia,
+            #metricas {
+                padding-left: 18px !important;
+                padding-right: 18px !important;
+            }
+            #experiencia .space-y-2 {
+                text-align: center;
+            }
+            #experiencia .experience-copy {
+                margin-inline: auto;
+                font-size: 0.98rem;
+                line-height: 1.55;
             }
             #metricas .flex.justify-between {
                 align-items: flex-start;
@@ -2167,7 +2233,7 @@
         </div>
     </div>
     <div class="ig-stats">
-        <div><strong>1,379</strong><span>Seguidores</span></div>
+        <div><strong>1,390</strong><span>Seguidores</span></div>
         <div><strong>UGC</strong><span>Categoría</span></div>
         <div><strong>Ambato</strong><span>Ecuador</span></div>
     </div>
@@ -2188,7 +2254,8 @@
         <h3 class="font-headline-md text-headline-md text-on-surface">Sobre mí</h3>
     </div>
     <div class="block-grid">
-        <article class="info-card wide dark motion-pop">
+        <article class="info-card wide motion-pop">
+            <h4>Mi bio</h4>
             <p>Modelo ambateña de 21 años y creadora de contenido. Mi enfoque principal es la creación de imagen de marca y contenido visual de alto impacto. Gracias a mi formación en Mercadotecnia, tengo la capacidad técnica de interpretar los conceptos de una marca y traducirlos en una presencia frente a cámara que sea auténtica, estética y alineada a los objetivos de venta.</p>
         </article>
         <article class="info-card motion-pop">
@@ -2233,14 +2300,6 @@
     </div>
     <div class="space-y-6">
         <div class="collab-carousel-shell">
-            <div class="collab-carousel-nav" aria-label="Controles del carrusel">
-                <button type="button" data-carousel-dir="-1" aria-label="Ver colaboración anterior">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
-                </button>
-                <button type="button" data-carousel-dir="1" aria-label="Ver siguiente colaboración">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-                </button>
-            </div>
             <div class="collab-carousel" aria-label="Carrusel de colaboraciones con foto">
                 <article class="collab-card motion-pop">
                     <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-brand-index="0" alt="PABS">
@@ -2272,7 +2331,7 @@
                 </article>
             </div>
         </div>
-        <p class="collab-hint">Desliza para ver más</p>
+        <div class="collab-carousel-dots" aria-label="Indicadores de colaboraciones"></div>
     </div>
 </section>
 
@@ -2286,12 +2345,12 @@
     <div class="metrics-main-grid">
         <div class="stat-card skill-stat-card motion-pop">
             <p class="font-label-caps text-label-caps text-primary uppercase">Instagram</p>
-            <p class="font-display-lg text-5xl text-on-surface"><span class="counter" data-count="1379">0</span> <span class="text-xl text-on-surface-variant font-body-md">seguidores</span></p>
+            <p class="font-display-lg text-5xl text-on-surface"><span class="counter" data-count="1390">0</span> <span class="text-xl text-on-surface-variant font-body-md">seguidores</span></p>
             <p class="font-label-caps text-[10px] text-on-surface-variant uppercase tracking-[0.1em]">@ame_padilla26</p>
         </div>
         <div class="stat-card skill-stat-card motion-pop">
             <p class="font-label-caps text-label-caps text-primary uppercase">TikTok</p>
-            <p class="font-display-lg text-5xl text-on-surface"><span class="counter" data-count="150">0</span> <span class="text-xl text-on-surface-variant font-body-md">seguidores</span></p>
+            <p class="font-display-lg text-5xl text-on-surface"><span class="counter" data-count="153">0</span> <span class="text-xl text-on-surface-variant font-body-md">seguidores</span></p>
             <p class="font-label-caps text-[10px] text-on-surface-variant uppercase tracking-[0.1em]">@ame_padilla</p>
         </div>
         <div class="stat-card skill-stat-card motion-pop">
@@ -2558,22 +2617,203 @@
                 }
             });
 
-        const collabCarousel = document.querySelector('.collab-carousel');
-        document.querySelectorAll('[data-carousel-dir]').forEach((button) => {
-            button.addEventListener('click', () => {
-                if (!collabCarousel) {
+        const setupContinuousAutoplay = (carousel, options = {}) => {
+            if (!carousel || carousel.dataset.autoplayReady === 'true' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                return;
+            }
+
+            if (carousel.scrollWidth <= carousel.clientWidth + 8) {
+                return;
+            }
+
+            const originalItems = Array.from(carousel.children);
+            const originalWidth = carousel.scrollWidth;
+            let frame;
+            let resumeTimer;
+            let lastTime = 0;
+            let paused = false;
+            let scrollFrame = null;
+            const speed = options.speed || 0.026;
+            const resumeDelay = options.resumeDelay || 4800;
+
+            originalItems.forEach((item) => {
+                const clone = item.cloneNode(true);
+                clone.setAttribute('aria-hidden', 'true');
+                carousel.appendChild(clone);
+            });
+
+            carousel.dataset.autoplayReady = 'true';
+            carousel.classList.add('is-auto');
+
+            const normalize = () => {
+                if (carousel.scrollLeft >= originalWidth) {
+                    carousel.scrollLeft -= originalWidth;
+                }
+            };
+
+            const tick = (timestamp) => {
+                if (paused) {
                     return;
                 }
 
-                const direction = Number(button.dataset.carouselDir);
-                const card = collabCarousel.querySelector('.collab-card');
-                const cardWidth = card ? card.getBoundingClientRect().width : 280;
-                collabCarousel.scrollBy({
-                    left: direction * (cardWidth + 18),
-                    behavior: 'smooth'
-                });
+                const elapsed = lastTime ? timestamp - lastTime : 0;
+                lastTime = timestamp;
+                carousel.scrollLeft += elapsed * speed;
+                normalize();
+                frame = window.requestAnimationFrame(tick);
+            };
+
+            const start = () => {
+                paused = false;
+                lastTime = 0;
+                window.cancelAnimationFrame(frame);
+                frame = window.requestAnimationFrame(tick);
+            };
+
+            const pause = () => {
+                paused = true;
+                window.cancelAnimationFrame(frame);
+                window.clearTimeout(resumeTimer);
+                resumeTimer = window.setTimeout(start, resumeDelay);
+            };
+
+            ['pointerdown', 'touchstart', 'wheel', 'focusin', 'mouseenter'].forEach((eventName) => {
+                carousel.addEventListener(eventName, pause, { passive: true });
             });
+            carousel.addEventListener('mouseleave', start);
+            carousel.addEventListener('scroll', () => {
+                window.cancelAnimationFrame(scrollFrame);
+                scrollFrame = window.requestAnimationFrame(normalize);
+            }, { passive: true });
+
+            start();
+        };
+
+        setupContinuousAutoplay(document.querySelector('#portfolio-feed'), {
+            speed: 0.03,
+            resumeDelay: 5000
         });
+
+        if (window.matchMedia('(max-width: 768px)').matches) {
+            setupContinuousAutoplay(document.querySelector('#perfil .block-grid'), {
+                speed: 0.024,
+                resumeDelay: 5200
+            });
+        }
+
+        const collabCarousel = document.querySelector('.collab-carousel');
+        const collabDots = document.querySelector('.collab-carousel-dots');
+        let collabFrame;
+        let collabResumeTimer;
+        let collabLastTime = 0;
+        let collabOriginalWidth = 0;
+        let collabPaused = false;
+        let collabUserScrollFrame = null;
+        const collabCards = collabCarousel ? Array.from(collabCarousel.querySelectorAll('.collab-card')) : [];
+
+        const getCollabStep = () => {
+            if (!collabCarousel) {
+                return 0;
+            }
+
+            const card = collabCarousel.querySelector('.collab-card');
+            const gap = Number.parseFloat(getComputedStyle(collabCarousel).gap) || 18;
+            const cardWidth = card ? card.getBoundingClientRect().width : 280;
+            return cardWidth + gap;
+        };
+
+        const normalizeCollabScroll = () => {
+            if (!collabCarousel || !collabOriginalWidth) {
+                return;
+            }
+
+            if (collabCarousel.scrollLeft >= collabOriginalWidth) {
+                collabCarousel.scrollLeft -= collabOriginalWidth;
+            } else if (collabCarousel.scrollLeft < 0) {
+                collabCarousel.scrollLeft += collabOriginalWidth;
+            }
+        };
+
+        const updateCollabDots = () => {
+            if (!collabCarousel || !collabDots || !collabCards.length) {
+                return;
+            }
+
+            const step = getCollabStep();
+            const normalizedLeft = collabOriginalWidth ? collabCarousel.scrollLeft % collabOriginalWidth : collabCarousel.scrollLeft;
+            const activeIndex = Math.round(normalizedLeft / step) % collabCards.length;
+            collabDots.querySelectorAll('button').forEach((dot, index) => {
+                dot.classList.toggle('is-active', index === activeIndex);
+            });
+        };
+
+        const runCollabAutoplay = (timestamp) => {
+            if (!collabCarousel || collabPaused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                return;
+            }
+
+            const elapsed = collabLastTime ? timestamp - collabLastTime : 0;
+            collabLastTime = timestamp;
+            collabCarousel.scrollLeft += elapsed * 0.032;
+            normalizeCollabScroll();
+            updateCollabDots();
+            collabFrame = window.requestAnimationFrame(runCollabAutoplay);
+        };
+
+        const startCollabAutoplay = () => {
+            if (!collabCarousel || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                return;
+            }
+
+            collabPaused = false;
+            collabLastTime = 0;
+            window.cancelAnimationFrame(collabFrame);
+            collabFrame = window.requestAnimationFrame(runCollabAutoplay);
+        };
+
+        const pauseCollabAutoplay = () => {
+            collabPaused = true;
+            window.cancelAnimationFrame(collabFrame);
+            window.clearTimeout(collabResumeTimer);
+            collabResumeTimer = window.setTimeout(startCollabAutoplay, 5200);
+        };
+
+        if (collabCarousel) {
+            collabOriginalWidth = collabCarousel.scrollWidth;
+            collabCards.forEach((card) => {
+                const clone = card.cloneNode(true);
+                clone.setAttribute('aria-hidden', 'true');
+                collabCarousel.appendChild(clone);
+            });
+            collabCarousel.classList.add('is-auto');
+            if (collabDots) {
+                collabDots.innerHTML = collabCards.map((_, index) => (
+                    `<button type="button" aria-label="Ver colaboración ${index + 1}"${index === 0 ? ' class="is-active"' : ''}></button>`
+                )).join('');
+                collabDots.querySelectorAll('button').forEach((dot, index) => {
+                    dot.addEventListener('click', () => {
+                        pauseCollabAutoplay();
+                        collabCarousel.scrollTo({
+                            left: index * getCollabStep(),
+                            behavior: 'smooth'
+                        });
+                        window.setTimeout(updateCollabDots, 280);
+                    });
+                });
+            }
+            startCollabAutoplay();
+            ['pointerdown', 'touchstart', 'wheel', 'focusin', 'mouseenter'].forEach((eventName) => {
+                collabCarousel.addEventListener(eventName, pauseCollabAutoplay, { passive: true });
+            });
+            collabCarousel.addEventListener('scroll', () => {
+                window.cancelAnimationFrame(collabUserScrollFrame);
+                collabUserScrollFrame = window.requestAnimationFrame(() => {
+                    normalizeCollabScroll();
+                    updateCollabDots();
+                });
+            }, { passive: true });
+            collabCarousel.addEventListener('mouseleave', startCollabAutoplay);
+        }
 
         const animateCounter = (counter) => {
             const target = Number(counter.dataset.count || 0);
